@@ -1,0 +1,67 @@
+header {
+  background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header .navbar-brand {
+  color: white !important;
+  font-weight: bold;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+}
+
+header .nav-link {
+  color: white !important;
+  margin-left: 1rem;
+  text-decoration: none;
+  padding: 10px 15px !important;
+  border-radius: 5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+header .nav-link i {
+  font-size: 1.1rem;
+  transition: transform 0.2s ease;
+}
+
+header .nav-link:hover i {
+  transform: scale(1.15);
+}
+
+header .nav-link:hover {
+  background-color: #ff6b35;
+  color: white !important;
+}
+
+header .nav-link.active {
+  background-color: #ff6b35;
+  color: white !important;
+}
+
+header .navbar-toggler {
+  border-color: white !important;
+}
+
+header .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+@media (max-width: 991px) {
+  header .navbar-collapse {
+    margin-top: 1rem;
+  }
+
+  header .nav-link {
+    margin-left: 0;
+    padding: 8px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+

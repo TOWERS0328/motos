@@ -1,0 +1,65 @@
+<div class="product-container">
+  <div class="container">
+    <h1 class="mb-4">Catálogo de Productos</h1>
+
+    <!-- Filter Section -->
+    <div class="filter-section mb-5">
+      <h3>Filtrar por Marca</h3>
+      <button
+        class="filter-btn"
+        [class.active]="selectedBrand === 'Todas'"
+        (click)="filterByBrand('Todas')">
+        Todas
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="selectedBrand === 'Honda'"
+        (click)="filterByBrand('Honda')">
+        Honda
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="selectedBrand === 'Kawasaki'"
+        (click)="filterByBrand('Kawasaki')">
+        Kawasaki
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="selectedBrand === 'Suzuki'"
+        (click)="filterByBrand('Suzuki')">
+        Suzuki
+      </button>
+    </div>
+
+    <!-- Products Count -->
+    <p class="text-muted mb-4">
+      Mostrando {{ filteredProducts.length }} de {{ allProducts.length }} productos
+    </p>
+
+    <!-- Products Grid -->
+    <div class="products-grid">
+      <!-- Producto Item -->
+      <div class="product-item" *ngFor="let product of filteredProducts">
+        <img [src]="product.image"
+             class="product-image"
+             [alt]="'Motocicleta ' + product.name"
+             title="Motocicleta"
+             [attr.aria-label]="'Imagen de ' + product.name">
+        <div class="product-info">
+          <h5 class="product-name">{{ product.name }}</h5>
+          <p class="product-brand text-muted">{{ product.brand }}</p>
+          <p class="product-description">{{ product.description }}</p>
+          <div class="product-footer">
+            <span class="product-price">${{ formatPrice(product.price) }}</span>
+            <button class="btn-view">Ver Detalles</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Products Message -->
+      <div *ngIf="filteredProducts.length === 0" class="col-12">
+        <p class="text-center text-muted">No hay productos disponibles para la marca seleccionada.</p>
+      </div>
+    </div>
+  </div>
+</div>
